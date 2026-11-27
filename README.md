@@ -11,7 +11,7 @@ All emails, names, order numbers and policies are fictional and were generated w
 | 0 | Synthetic dataset, labeling guide, dataset validation script | Done |
 | 0b | Dataset hardening: `other` examples, innocent-intent/high-risk examples, multi-section policy labels, validator tests | Done |
 | 0c | `risk_flags` column, flag-based `needs_human` rule, dataset v1 | Done |
-| 1 | Intent and risk classification baseline | Not started |
+| 1 | Intent and risk classification baseline (no language model) | DEV results done; test not yet scored |
 | 2 | Policy-grounded reply drafts | Not started |
 | 3 | Human handoff routing for risky emails | Not started |
 | 4 | Quality evaluation and reporting | Not started |
@@ -23,6 +23,35 @@ All emails, names, order numbers and policies are fictional and were generated w
 - `docs/labeling_guide.md` — intent definitions, risk levels, `needs_human` decision table, multi-intent rule.
 - `scripts/validate_dataset.py` — dataset checks (Python standard library only).
 - `tests/test_validator.py` — unit tests for the validator using corrupted temporary copies of the dataset.
+- `src/baseline_rules.py` — baseline A: keyword/phrase rules for intent, `risk_flags` and `needs_human` (standard library).
+- `src/baseline_tfidf.py` — baseline B: TF-IDF + logistic regression for intent; `needs_human` = B's intent is a human intent OR A found a risk flag.
+- `src/metrics.py` — accuracy, macro-F1, needs_human recall/precision, Wilson 95% intervals.
+- `scripts/evaluate.py` — `--dev` (default) and `--final` evaluation.
+- `reports/baseline_dev.md` — DEV results, with confusion matrices in `reports/confusion_dev_*.csv|png`.
+- `tests/test_evaluate.py` — `--final` refuses a second run for the same method; Wilson interval check.
+
+## Phase 1 status (small sample)
+
+Two baselines, no language model or API. All numbers come from the 54 DEV rows only; the test split has not been scored. Full table: `reports/baseline_dev.md`.
+
+| Method | Intent accuracy (95% CI) | needs_human recall (95% CI) | Unsafe misses |
+|---|---|---|---|
+| A: keyword rules | 53/54 (0.90-1.00) | 18/18 (0.82-1.00) | 0 |
+| B: TF-IDF + LR, 5-fold CV | 35/54 (0.51-0.76) | 16/18 (0.67-0.97) | 2 |
+
+- A's rules were written while looking at the DEV rows, so its DEV numbers are in-sample and optimistic. Expect them to drop on unseen data.
+- B is cross-validated, but its config was chosen on the same folds.
+- risk_flags are reported as counts (each flag has 1–2 DEV examples), which is anecdotal at this sample size.
+- With 54 rows the intervals are wide. These numbers do not show that either method works on real email.
+
+## Evaluate
+
+```
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python scripts/evaluate.py --dev
+```
+
+`--final` scores the held-out test split once per method and appends a line (timestamp, method, SHA-256 of `data/emails.csv`) to `reports/test_runs.log`. A second `--final` for the same method is refused. Only the project owner should run it.
 
 ## Dataset splits
 

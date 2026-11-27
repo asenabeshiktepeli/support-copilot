@@ -1,0 +1,13 @@
+gold \ predicted,order_status,shipping_delay,address_change,cancel_order,return_exchange,refund_request,damaged_item,product_question,discount_code,payment_issue,complaint_angry,other
+order_status,5,0,0,0,1,0,0,0,0,0,0,0
+shipping_delay,2,3,0,0,0,0,0,0,0,0,0,0
+address_change,0,0,4,0,0,0,0,0,0,0,0,0
+cancel_order,0,0,0,3,1,0,0,0,0,0,0,0
+return_exchange,0,0,1,0,3,0,0,1,0,0,0,0
+refund_request,0,0,0,0,1,5,1,0,0,0,0,0
+damaged_item,1,0,0,0,0,0,3,0,0,0,0,0
+product_question,0,1,0,0,1,0,1,0,1,0,0,0
+discount_code,0,0,0,0,0,0,0,0,5,0,0,0
+payment_issue,0,0,0,0,0,0,0,0,0,4,0,0
+complaint_angry,1,0,0,0,0,0,0,0,0,1,0,1
+other,0,0,1,0,0,1,0,0,0,0,1,0

@@ -1,0 +1,8 @@
+{
+  "analyzer": "char_wb",
+  "ngram_range": [
+    2,
+    5
+  ],
+  "C": 1.0
+}
