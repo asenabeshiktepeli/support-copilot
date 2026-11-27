@@ -16,6 +16,10 @@ All emails, names, order numbers and policies are fictional and were generated w
 | 3 | Human handoff routing for risky emails | Not started |
 | 4 | Quality evaluation and reporting | Not started |
 
+## Support Quality Lab
+
+The ticket data in this section is simulated by a script; it does not come from real customers. The analysis turns a ticket log into first-response times and SLA breach rates measured in business hours, with Wilson 95% intervals. The results show the method, not real support performance. See the report in [reports/tickets/summary.md](reports/tickets/summary.md) and the rubric for rating AI-drafted replies in [docs/reply_rubric.md](docs/reply_rubric.md).
+
 ## Contents
 
 - `data/policy.md` — fictional "Sample Store" policy with fixed section IDs (`P1-shipping` … `P9-payment-issues`).
@@ -29,6 +33,11 @@ All emails, names, order numbers and policies are fictional and were generated w
 - `scripts/evaluate.py` — `--dev` (default) and `--final` evaluation.
 - `reports/baseline_dev.md` — DEV results, with confusion matrices in `reports/confusion_dev_*.csv|png`.
 - `tests/test_evaluate.py` — `--final` refuses a second run for the same method; Wilson interval check.
+- `data/tickets_sim.csv` — 400 simulated support tickets (no real customers).
+- `scripts/generate_tickets.py` — generates the simulated tickets.
+- `scripts/analyze_tickets.py` — first-response-time and SLA reports (business hours, Wilson 95% intervals) → `reports/tickets/`.
+- `docs/reply_rubric.md` — rubric for rating AI-drafted replies.
+- `data/reply_ratings_template.csv` and `scripts/score_replies.py` — rating sheet template and scorer.
 
 ## Phase 1 status (small sample)
 
