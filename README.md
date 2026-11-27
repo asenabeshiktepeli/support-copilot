@@ -40,3 +40,5 @@ python -m unittest discover -s tests
 ```
 
 Exit code 0 means all checks passed; 1 means at least one check failed.
+
+Label review: the author reviewed a sample of 26 of the 83 rows. The remaining rows are unreviewed.
