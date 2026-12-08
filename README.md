@@ -11,7 +11,7 @@ All emails, names, order numbers and policies are fictional and were generated w
 | 0 | Synthetic dataset, labeling guide, dataset validation script | Done |
 | 0b | Dataset hardening: `other` examples, innocent-intent/high-risk examples, multi-section policy labels, validator tests | Done |
 | 0c | `risk_flags` column, flag-based `needs_human` rule, dataset v1 | Done |
-| 1 | Intent and risk classification baseline (no language model) | DEV results done; test not yet scored |
+| 1 | Intent and risk classification baseline (no language model) | Done: test split scored once per method (2026-12-08) |
 | 2 | Policy-grounded reply drafts | Not started |
 | 3 | Human handoff routing for risky emails | Not started |
 | 4 | Quality evaluation and reporting | Not started |
@@ -39,19 +39,21 @@ The ticket data in this section is simulated by a script; it does not come from 
 - `docs/reply_rubric.md` — rubric for rating AI-drafted replies.
 - `data/reply_ratings_template.csv` and `scripts/score_replies.py` — rating sheet template and scorer.
 
-## Phase 1 status (small sample)
+## Phase 1 results (held-out test)
 
-Two baselines, no language model or API. All numbers come from the 54 DEV rows only; the test split has not been scored. Full table: `reports/baseline_dev.md`.
+Two baselines, no language model or API. The test split (29 rows) was scored once per method on 2026-12-08 with the config chosen on DEV; both runs are logged in `reports/test_runs.log` with the SHA-256 of `data/emails.csv`, and the full output is in `reports/test_final.txt`.
 
-| Method | Intent accuracy (95% CI) | needs_human recall (95% CI) | Unsafe misses |
-|---|---|---|---|
-| A: keyword rules | 53/54 (0.90-1.00) | 18/18 (0.82-1.00) | 0 |
-| B: TF-IDF + LR, 5-fold CV | 35/54 (0.51-0.76) | 16/18 (0.67-0.97) | 2 |
+| Method | DEV intent accuracy (54 rows) | TEST intent accuracy (29 rows, 95% CI) | TEST needs_human recall | Unsafe misses (test) |
+|---|---|---|---|---|
+| A: keyword rules | 53/54 | **19/29 = 0.66** (0.47-0.80) | 10/10 | 0 |
+| B: TF-IDF + LR | 35/54 (5-fold CV) | **22/29 = 0.76** (0.58-0.88) | 9/10 | 1 (E072) |
 
-- A's rules were written while looking at the DEV rows, so its DEV numbers are in-sample and optimistic. Expect them to drop on unseen data.
-- B is cross-validated, but its config was chosen on the same folds.
-- risk_flags are reported as counts (each flag has 1–2 DEV examples), which is anecdotal at this sample size.
-- With 54 rows the intervals are wide. These numbers do not show that either method works on real email.
+What this shows:
+
+- A's DEV score was in-sample, as noted before the test run: its rules were written while looking at the DEV rows. On unseen emails it drops from 0.98 to 0.66. The DEV number overstated it.
+- B classifies intent better on the test split but misses one email that needed a person (E072). For a support inbox, that miss matters more than a few points of accuracy.
+- With 29 test rows the intervals are wide and overlap. These numbers do not show that either method is better on real email.
+- The test split has now been used. Any further change to the methods needs a new, unseen test set.
 
 ## Evaluate
 
