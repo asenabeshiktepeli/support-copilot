@@ -1,0 +1,2 @@
+2026-12-08T08:51:14+00:00	method=rules	emails_sha256=42a296607e256a695a16d416830b8dedadbe99f7ddaa56235195c14253c2230f	n=29	intent_acc=19/29	intent_macro_f1=0.663	nh_recall=10/10	nh_precision=10/10	unsafe_misses=none
+2026-12-08T08:51:34+00:00	method=tfidf_lr	emails_sha256=42a296607e256a695a16d416830b8dedadbe99f7ddaa56235195c14253c2230f	n=29	intent_acc=22/29	intent_macro_f1=0.749	nh_recall=9/10	nh_precision=9/10	unsafe_misses=E072	config=char_wb 2-5gram, C=1
